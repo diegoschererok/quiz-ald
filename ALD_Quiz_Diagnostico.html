@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Financeiro — Viver Além do Dinheiro</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #111111;
+    --gray-dark: #333333;
+    --gray-mid: #888888;
+    --gray-light: #cccccc;
+    --gray-bg: #f5f5f3;
+    --white: #ffffff;
+    --border: #e0e0dc;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-bg);
+    color: var(--black);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 80px;
+  }
+  .site-header {
+    width: 100%;
+    border-bottom: 2px solid var(--black);
+    background: var(--white);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .tagline { font-size: 0.75rem; color: var(--gray-mid); letter-spacing: 0.08em; text-transform: uppercase; }
+  .progress-wrap { width: 100%; max-width: 680px; padding: 32px 24px 0; }
+  .progress-label { font-size: 0.72rem; color: var(--gray-mid); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .progress-bar { width: 100%; height: 2px; background: var(--border); }
+  .progress-fill { height: 100%; background: var(--black); transition: width 0.4s ease; }
+  .card {
+    width: 100%; max-width: 680px; background: var(--white);
+    border: 1px solid var(--border); border-top: 3px solid var(--black);
+    margin: 24px 24px 0; padding: 48px 48px 40px;
+    animation: fadeUp 0.35s ease forwards;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  .intro-eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 20px; }
+  .intro-title { font-family: 'DM Serif Display', serif; font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .intro-title em { font-style: italic; color: var(--gray-dark); }
+  .intro-body { font-size: 1rem; line-height: 1.7; color: var(--gray-dark); margin-bottom: 36px; }
+  .intro-meta { display: flex; gap: 32px; margin-bottom: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .intro-meta-item { font-size: 0.82rem; color: var(--gray-mid); }
+  .intro-meta-item strong { display: block; font-size: 1rem; color: var(--black); font-weight: 600; margin-bottom: 2px; }
+  .email-section { margin-bottom: 32px; }
+  .email-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-dark); margin-bottom: 10px; display: block; }
+  .email-input { width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-bottom: 2px solid var(--black); background: var(--gray-bg); font-family: 'DM Sans', sans-serif; font-size: 1rem; color: var(--black); outline: none; }
+  .email-input::placeholder { color: var(--gray-light); }
+  .btn-primary { display: block; width: 100%; padding: 16px 40px; background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer; text-align: center; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-skip { display: block; text-align: center; margin-top: 14px; font-size: 0.8rem; color: var(--gray-mid); cursor: pointer; text-decoration: underline; background: none; border: none; font-family: 'DM Sans', sans-serif; }
+  .q-section-badge { display: inline-block; padding: 3px 10px; border: 1px solid var(--border); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 16px; }
+  .q-number { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 16px; }
+  .q-text { font-family: 'DM Serif Display', serif; font-size: 1.65rem; line-height: 1.25; color: var(--black); margin-bottom: 36px; letter-spacing: -0.01em; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option { padding: 16px 20px; border: 1px solid var(--border); background: var(--white); cursor: pointer; font-size: 0.95rem; line-height: 1.4; color: var(--gray-dark); transition: all 0.18s; text-align: left; font-family: 'DM Sans', sans-serif; position: relative; }
+  .option::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: background 0.18s; }
+  .option:hover { border-color: var(--black); color: var(--black); background: var(--gray-bg); }
+  .option:hover::before { background: var(--black); }
+  .option.selected { border-color: var(--black); background: var(--black); color: var(--white); }
+  .option.selected::before { background: var(--white); }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .btn-back { background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--gray-mid); cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase; }
+  .btn-back:hover { color: var(--black); }
+  .btn-next { padding: 14px 32px; background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; opacity: 0.3; pointer-events: none; transition: opacity 0.2s; }
+  .btn-next.active { opacity: 1; pointer-events: all; }
+  .result-eyebrow { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 16px; }
+  .result-nivel { display: inline-block; padding: 5px 14px; border: 1px solid var(--black); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+  .result-perfil-name { font-family: 'DM Serif Display', serif; font-size: 2.8rem; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .result-tagline { font-size: 1rem; color: var(--gray-mid); font-style: italic; margin-bottom: 32px; font-family: 'DM Serif Display', serif; }
+  .result-divider { width: 40px; height: 2px; background: var(--black); margin-bottom: 28px; }
+  .result-nivel-desc { padding: 20px 24px; border: 1px solid var(--border); margin-bottom: 32px; }
+  .result-nivel-desc p { font-size: 0.92rem; line-height: 1.65; color: var(--gray-dark); }
+  .result-nivel-desc strong { color: var(--black); }
+  .result-desc { font-size: 1rem; line-height: 1.75; color: var(--gray-dark); margin-bottom: 32px; }
+  .result-block { padding: 24px; background: var(--gray-bg); border-left: 3px solid var(--black); margin-bottom: 20px; }
+  .result-block-title { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 12px; }
+  .result-block ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .result-block li { font-size: 0.92rem; color: var(--gray-dark); line-height: 1.5; padding-left: 16px; position: relative; }
+  .result-block li::before { content: '—'; position: absolute; left: 0; color: var(--gray-light); }
+  .result-cta-box { background: var(--black); color: var(--white); padding: 36px 40px; margin-top: 8px; }
+  .result-cta-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 12px; line-height: 1.2; }
+  .result-cta-box p { font-size: 0.88rem; line-height: 1.65; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+  .btn-cta { display: block; width: 100%; padding: 14px 32px; background: var(--white); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; text-align: center; margin-bottom: 12px; }
+  .btn-share { background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 24px; cursor: pointer; width: 100%; }
+  .site-footer { margin-top: 48px; text-align: center; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); }
+  @media (max-width: 600px) {
+    .card { padding: 32px 24px 28px; margin: 16px 16px 0; }
+    .intro-title { font-size: 1.9rem; }
+    .q-text { font-size: 1.3rem; }
+    .result-perfil-name { font-size: 2rem; }
+    .result-cta-box { padding: 28px 24px; }
+    .intro-meta { gap: 20px; }
+    .site-header { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">Viver Além do Dinheiro</div>
+  <div class="tagline">Mais clareza. Menos urgência.</div>
+</header>
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-label">
+    <span id="progressText">Pergunta 1 de 9</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+<div class="card" id="mainCard"></div>
+<footer class="site-footer">Mais clareza. Menos urgência. · @viveralemdodinheiro</footer>
+
+<script>
+const NIVEIS = {
+  sobrevivencia: { nome: 'Modo Sobrevivência', desc: '<strong>Você está num momento de pressão financeira real.</strong> As contas do mês são o horizonte — o que vem depois disso ainda está fora do foco. Isso não é falha de caráter: é a resposta natural da mente quando os recursos são escassos. O passo mais importante agora não é investir — é estabilizar.' },
+  estabilidade:  { nome: 'Estabilidade',        desc: '<strong>Você passou o pior.</strong> As contas fecham, mas a folga ainda é pequena. Está num ponto crítico: daqui você pode construir algo consistente — ou pode ficar nesse equilíbrio frágil por anos. A diferença está no que você faz com o pouco que sobra.' },
+  construcao:    { nome: 'Em Construção',        desc: '<strong>Você já tem mais do que a maioria.</strong> Sobra algo todo mês e você está começando a pensar no futuro. O risco agora é diferente: não é a falta — é a falta de direção. Dinheiro parado em conta corrente ou investido sem estratégia não constrói nada.' },
+  acumulacao:    { nome: 'Acumulação',           desc: '<strong>Você está na fase em que o dinheiro começa a trabalhar.</strong> O patrimônio está em movimento. O desafio agora é comportamental — proteger o que foi construído e não sabotar o processo com decisões impulsivas ou excesso de complexidade.' }
+};
+
+const PERFIS = {
+  impulsivo:   { nome: 'O Impulsivo',   tagline: 'Você sente primeiro, pensa depois.', desc: 'Seu comportamento financeiro é movido pela emoção do momento. Compras não planejadas, gastos em dias ruins, decisões que fazem sentido na hora e pouco sentido depois. Não é falta de inteligência — é o sistema automático do seu cérebro agindo mais rápido do que o racional consegue reagir.', riscos: ['Dívidas acumuladas sem perceber a velocidade', 'Dificuldade em manter qualquer planejamento por mais de 30 dias', 'Sensação cíclica de começar do zero'], acoes: ['Criar uma regra de espera de 48h para compras acima de R$100', 'Separar uma "conta de impulso" com limite fixo mensal', 'Identificar os gatilhos emocionais que antecedem os gastos'] },
+  ansioso:     { nome: 'O Ansioso',     tagline: 'Você guarda, mas não sabe se está no caminho certo.', desc: 'Você tem disciplina para poupar — o problema é o que acontece depois. O dinheiro fica parado porque qualquer decisão de investimento parece arriscada. A ansiedade se disfarça de prudência, mas o resultado é o mesmo: o dinheiro perde poder de compra enquanto você espera ter mais certeza.', riscos: ['Dinheiro em conta corrente ou poupança por anos', 'Paralisia diante de qualquer decisão financeira nova', 'Sensação de que nunca vai estar preparado o suficiente para investir'], acoes: ['Começar com valores pequenos em renda fixa para criar familiaridade', 'Definir uma alocação simples e não mudar por 6 meses', 'Separar reserva de emergência de dinheiro para investir — são funções diferentes'] },
+  negador:     { nome: 'O Negador',     tagline: 'O que você não vê não pode te machucar — até poder.', desc: 'Você evita olhar para as finanças. O extrato bancário abre ansiedade. As conversas sobre dinheiro ficam para depois. Não é preguiça — é uma estratégia inconsciente de proteção. O problema é que o que você ignora continua acontecendo, e geralmente piora com o tempo.', riscos: ['Dívidas crescendo sem consciência do tamanho real', 'Decisões financeiras tomadas no escuro', 'Crises que poderiam ter sido evitadas com antecedência'], acoes: ['Estabelecer um dia fixo por mês para olhar os números — sem julgamento', 'Começar pelo básico: receita, despesas fixas, dívidas', 'Usar uma planilha simples que não exige perfeição para funcionar'] },
+  controlador: { nome: 'O Controlador', tagline: 'Você controla tudo — exceto o que não pode prever.', desc: 'Você tem planilhas, metas, categorias. Sabe exatamente onde vai cada real. O problema é a rigidez: qualquer desvio do plano gera culpa ou frustração. Você trata dinheiro como equação, mas a vida é variável. E quando o plano quebra, a tendência é abandonar tudo.', riscos: ['Frustração constante com a própria inconsistência', 'Dificuldade em lidar com imprevistos sem sentir que falhou', 'Controle excessivo que sufoca o prazer no presente'], acoes: ['Criar uma margem de erro intencional no orçamento (10–15%)', 'Diferenciar controle de rigidez — o objetivo é clareza, não perfeição', 'Avaliar se o planejamento está a serviço da vida ou competindo com ela'] },
+  equilibrado: { nome: 'O Equilibrado', tagline: 'Você sabe o que fazer — mas ainda não chegou lá.', desc: 'Você tem consciência financeira acima da média. Entende os conceitos, toma boas decisões na maior parte do tempo, mas ainda sente que está aquém do que poderia. Falta consistência, ou direção, ou as duas coisas. O problema não é conhecimento — é execução.', riscos: ['Conhecimento sem aplicação sistemática', 'Comparação com resultados de outros que parece injusta', 'Sensação de plateau — de estar parado apesar de fazer as coisas certas'], acoes: ['Mapear onde especificamente está a lacuna entre o que sabe e o que faz', 'Criar um sistema de acompanhamento mensal — não para controlar, mas para enxergar', 'Definir uma meta financeira específica com prazo e trabalhar de trás para frente'] },
+  social:      { nome: 'O Social',      tagline: 'Você gasta para pertencer.', desc: 'Suas decisões financeiras são fortemente influenciadas pelo ambiente. O padrão de vida dos amigos, a viagem que todo mundo está fazendo, o carro que combina com quem você quer ser. Não é superficialidade — é uma necessidade humana de pertencimento que, sem limite, vai custar mais do que você pode pagar.', riscos: ['Gastos que crescem proporcionalmente à renda, sem acumulação real', 'Dificuldade em fazer escolhas que vão contra o grupo de referência', 'Identidade financeira construída de fora para dentro'], acoes: ['Identificar quais gastos são genuinamente seus e quais são reflexo do grupo', 'Criar metas financeiras que sejam visíveis para você — não para os outros', 'Estabelecer um orçamento para gastos sociais sem culpa, mas com limite'] },
+  escasso:     { nome: 'O Escasso',     tagline: 'Nunca parece suficiente — mesmo quando é.', desc: 'Você opera com a mentalidade de que os recursos sempre vão acabar. Isso pode se manifestar como acúmulo excessivo, dificuldade em gastar mesmo quando pode, ou medo constante do futuro financeiro — independente de quanto você tem. É uma das crenças mais difíceis de mudar porque se instalou antes do dinheiro ter qualquer lógica para você.', riscos: ['Incapacidade de aproveitar o que foi construído por medo do futuro', 'Decisões de privação que não fazem sentido financeiro real', 'Relação com dinheiro marcada por ansiedade crônica de baixo grau'], acoes: ['Distinguir medo real de medo programado — olhar os números com frequência ajuda', 'Criar uma reserva de emergência robusta para dar ao cérebro uma âncora de segurança', 'Trabalhar a crença de escassez com apoio — ela raramente muda sozinha'] }
+};
+
+const PERGUNTAS = [
+  { id:'S1', secao:'Situação atual', texto:'Se você parar de trabalhar amanhã, por quanto tempo consegue manter seu padrão de vida com o que tem reservado?', opcoes:[{texto:'Menos de um mês',nivel:'sobrevivencia',peso:2},{texto:'Entre um e três meses',nivel:'estabilidade',peso:2},{texto:'Entre três meses e um ano',nivel:'construcao',peso:2},{texto:'Mais de um ano',nivel:'acumulacao',peso:2}] },
+  { id:'S2', secao:'Situação atual', texto:'Como você descreveria sua relação com dívidas hoje?', opcoes:[{texto:'Tenho dívidas que pesam no mês e me preocupam',nivel:'sobrevivencia',peso:2},{texto:'Dívidas sob controle, mas a folga é pequena',nivel:'estabilidade',peso:2},{texto:'Sem dívidas problemáticas, começo a sobrar algo',nivel:'construcao',peso:2},{texto:'Dívidas estratégicas ou inexistentes, patrimônio crescendo',nivel:'acumulacao',peso:2}] },
+  { id:'B1', secao:'Comportamento', texto:'Você acaba de ter um dia difícil no trabalho. À noite, o que provavelmente acontece?', opcoes:[{texto:'Compro algo — um jantar fora, uma roupa, qualquer coisa que alivie',perfil:'impulsivo',peso:2},{texto:'Fico ansioso pensando nas contas e no futuro',perfil:'ansioso',peso:2},{texto:'Evito pensar em qualquer coisa séria — séries, celular, distração',perfil:'negador',peso:2},{texto:'Reviso meu orçamento para me certificar de que está tudo no lugar',perfil:'controlador',peso:2},{texto:'Processo o dia e sigo a rotina normalmente',perfil:'equilibrado',peso:2},{texto:'Planejo algum programa com amigos para descomprimir',perfil:'social',peso:2},{texto:'Fico preocupado que algo vai sair errado financeiramente',perfil:'escasso',peso:2}] },
+  { id:'B2', secao:'Comportamento', texto:'Seus amigos combinam uma viagem para daqui a três meses. O roteiro está acima do que você gastaria por conta própria. O que você faz?', opcoes:[{texto:'Topo na hora — a gente se vira depois',perfil:'impulsivo',peso:2},{texto:'Fico em dúvida por semanas sem decidir',perfil:'ansioso',peso:2},{texto:'Dou uma desculpa vaga e empurro a decisão para depois',perfil:'negador',peso:2},{texto:'Faço uma planilha para ver se cabe no orçamento',perfil:'controlador',peso:2},{texto:'Avalio o impacto real e decido com clareza',perfil:'equilibrado',peso:2},{texto:'Faço um esforço grande para ir — não quero ficar de fora',perfil:'social',peso:2},{texto:'Evito gastar porque tenho medo de ficar sem reserva',perfil:'escasso',peso:2}] },
+  { id:'B3', secao:'Comportamento', texto:'Você recebe uma grana extra inesperada — 13º, bônus, freelance. O que acontece com esse dinheiro?', opcoes:[{texto:'Uma parte considerável some em gastos que eu nem sei nomear direito',perfil:'impulsivo',peso:2},{texto:'Fica parado em conta porque não sei qual é a decisão certa',perfil:'ansioso',peso:2},{texto:'Fico sem mexer por um tempo e acabo gastando sem plano',perfil:'negador',peso:2},{texto:'Distribuo entre as categorias do meu orçamento imediatamente',perfil:'controlador',peso:2},{texto:'Divido entre reserva e um gasto que eu realmente quero',perfil:'equilibrado',peso:2},{texto:'Aproveito para fazer algo que eu estava adiando com os outros',perfil:'social',peso:2},{texto:'Guardo tudo — nunca me sinto seguro o suficiente',perfil:'escasso',peso:2}] },
+  { id:'B4', secao:'Comportamento', texto:'Quando foi a última vez que você olhou seus extratos bancários com atenção?', opcoes:[{texto:'Olho, mas prefiro não me debruçar muito — o que passou, passou',perfil:'impulsivo',peso:2},{texto:'Olho com frequência — e fico preocupado com o que vejo',perfil:'ansioso',peso:2},{texto:'Faz um tempo. Sei que precisaria olhar, mas adio',perfil:'negador',peso:2},{texto:'Toda semana. Tenho tudo categorizado',perfil:'controlador',peso:2},{texto:'Regularmente, sem ansiedade',perfil:'equilibrado',peso:2},{texto:'Olho quando preciso checar se tenho saldo para algum plano',perfil:'social',peso:2},{texto:'Com frequência — preciso me certificar de que está tudo bem',perfil:'escasso',peso:2}] },
+  { id:'B5', secao:'Comportamento', texto:'Alguém do seu círculo compra um carro novo, reforma a casa ou faz uma viagem cara. Como isso te afeta?', opcoes:[{texto:'Me dá vontade imediata de fazer algo parecido',perfil:'impulsivo',peso:2},{texto:'Me faz questionar se estou tomando as decisões certas',perfil:'ansioso',peso:2},{texto:'Prefiro não pensar nisso',perfil:'negador',peso:2},{texto:'Analiso se isso faria sentido no meu planejamento',perfil:'controlador',peso:2},{texto:'Fico feliz por eles sem comparar com a minha situação',perfil:'equilibrado',peso:2},{texto:'Me sinto pressionado a manter um padrão parecido',perfil:'social',peso:2},{texto:'Fico me perguntando de onde veio esse dinheiro e se é sustentável',perfil:'escasso',peso:2}] },
+  { id:'B6', secao:'Comportamento', texto:'Você está planejando as férias. O que guia a decisão do destino e do quanto gastar?', opcoes:[{texto:'A vibe do momento — vejo algo bonito e quero ir',perfil:'impulsivo',peso:2},{texto:'A segurança: destino conhecido, sem surpresas no custo',perfil:'ansioso',peso:2},{texto:'Não planejei ainda — fica para quando chegar a hora',perfil:'negador',peso:2},{texto:'Um orçamento definido que não posso ultrapassar',perfil:'controlador',peso:2},{texto:'O que faz sentido para mim agora, financeiramente e pessoalmente',perfil:'equilibrado',peso:2},{texto:'Onde meus amigos estão indo ou o que está em alta',perfil:'social',peso:2},{texto:'A preocupação de gastar demais e arrepender depois',perfil:'escasso',peso:2}] },
+  { id:'B7', secao:'Comportamento', texto:'Imagine que você tem R$500 sobrando esse mês — além de todas as contas e reservas. O que acontece com esse dinheiro?', opcoes:[{texto:'Já foi antes de eu perceber',perfil:'impulsivo',peso:2},{texto:'Fica na conta porque não sei o que é mais seguro fazer',perfil:'ansioso',peso:2},{texto:'Provavelmente some sem uma decisão consciente',perfil:'negador',peso:2},{texto:'Vai para a categoria que está abaixo da meta no mês',perfil:'controlador',peso:2},{texto:'Uma parte investida, uma parte para algo que quero',perfil:'equilibrado',peso:2},{texto:'Acaba em algum programa, jantar ou experiência com pessoas',perfil:'social',peso:2},{texto:'Vai para a reserva — nunca me sinto seguro o suficiente',perfil:'escasso',peso:2}] }
+];
+
+let state = {
+  tela: 'intro', email: '', qIndex: 0, respostas: [],
+  nivelScores: { sobrevivencia:0, estabilidade:0, construcao:0, acumulacao:0 },
+  perfilScores: { impulsivo:0, ansioso:0, negador:0, controlador:0, equilibrado:0, social:0, escasso:0 }
+};
+
+function render() {
+  const card = document.getElementById('mainCard');
+  const pw = document.getElementById('progressWrap');
+  if (state.tela === 'intro') { pw.style.display='none'; card.innerHTML=renderIntro(); }
+  else if (state.tela === 'quiz') { pw.style.display='block'; updateProgress(); card.innerHTML=renderPergunta(); card.style.animation='none'; void card.offsetWidth; card.style.animation=''; attachOpcaoListeners(); }
+  else { pw.style.display='none'; card.innerHTML=renderResultado(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+
+function renderIntro() {
+  return `
+    <div class="intro-eyebrow">Diagnóstico Financeiro · ALD</div>
+    <h1 class="intro-title">Qual é o seu<br><em>perfil financeiro?</em></h1>
+    <p class="intro-body">Não é sobre quanto você ganha. É sobre como você se comporta com o que tem.<br><br>Este diagnóstico identifica seu perfil comportamental e o momento financeiro em que você está — para que você entenda o que está travando o seu avanço.</p>
+    <div class="intro-meta">
+      <div class="intro-meta-item"><strong>9 perguntas</strong>Menos de 3 minutos</div>
+      <div class="intro-meta-item"><strong>2 eixos</strong>Situação + Comportamento</div>
+      <div class="intro-meta-item"><strong>Resultado</strong>Personalizado para você</div>
+    </div>
+    <div class="email-section">
+      <label class="email-label" for="emailInput">Seu melhor e-mail <span style="color:var(--gray-mid);font-weight:400;text-transform:none">(para receber o diagnóstico completo)</span></label>
+      <input class="email-input" type="email" id="emailInput" placeholder="nome@email.com" value="${state.email}" oninput="state.email=this.value">
+    </div>
+    <button class="btn-primary" onclick="iniciarQuiz()">Começar o diagnóstico</button>
+    <button class="btn-skip" onclick="iniciarQuiz()">Prefiro pular e ver só o resultado</button>
+  `;
+}
+
+function renderPergunta() {
+  const q = PERGUNTAS[state.qIndex];
+  const resposta = state.respostas.find(r => r.id === q.id);
+  const selecionado = resposta ? resposta.opcaoIndex : -1;
+  const isLast = state.qIndex === PERGUNTAS.length - 1;
+  return `
+    <div class="q-section-badge">${q.secao}</div>
+    <div class="q-number">Pergunta ${state.qIndex+1} de ${PERGUNTAS.length}</div>
+    <div class="q-text">${q.texto}</div>
+    <div class="options">${q.opcoes.map((op,i) => `<button class="option ${selecionado===i?'selected':''}" data-index="${i}">${op.texto}</button>`).join('')}</div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="${state.qIndex===0?'voltarIntro()':'voltarPergunta()'}">← ${state.qIndex===0?'Voltar':'Anterior'}</button>
+      <button class="btn-next ${selecionado!==-1?'active':''}" id="btnNext" onclick="${isLast?'calcularResultado()':'avancarPergunta()'}">
+        ${isLast?'Ver resultado →':'Próxima →'}
+      </button>
+    </div>
+  `;
+}
+
+function renderResultado() {
+  const nivel = calcularNivel(), perfil = calcularPerfil();
+  const nd = NIVEIS[nivel], pd = PERFIS[perfil];
+  return `
+    <div class="result-eyebrow">Seu diagnóstico</div>
+    <div class="result-nivel">${nd.nome}</div>
+    <div class="result-perfil-name">${pd.nome}</div>
+    <div class="result-tagline">${pd.tagline}</div>
+    <div class="result-divider"></div>
+    <div class="result-nivel-desc"><p>${nd.desc}</p></div>
+    <p class="result-desc">${pd.desc}</p>
+    <div class="result-block">
+      <div class="result-block-title">Riscos do seu perfil</div>
+      <ul>${pd.riscos.map(r=>`<li>${r}</li>`).join('')}</ul>
+    </div>
+    <div class="result-block">
+      <div class="result-block-title">Por onde começar</div>
+      <ul>${pd.acoes.map(a=>`<li>${a}</li>`).join('')}</ul>
+    </div>
+    <div class="result-cta-box">
+      <h3>O GPS Financeiro foi criado para pessoas exatamente no seu momento.</h3>
+      <p>Uma planilha que não olha só para o passado — ela projeta para onde você vai. Desenvolvida para quem quer clareza real, não mais um controle de gastos.</p>
+      <button class="btn-cta" onclick="alert('Em breve — cadastre-se para ser avisado.')">Quero conhecer o GPS Financeiro</button>
+      <button class="btn-share" onclick="compartilhar('${perfil}','${nivel}')">Compartilhar meu resultado</button>
+    </div>
+  `;
+}
+
+function calcularNivel() { const s=state.nivelScores; return Object.keys(s).reduce((a,b)=>s[a]>=s[b]?a:b); }
+function calcularPerfil() { const s=state.perfilScores; return Object.keys(s).reduce((a,b)=>s[a]>=s[b]?a:b); }
+function iniciarQuiz() { state.tela='quiz'; state.qIndex=0; render(); }
+function voltarIntro() { state.tela='intro'; render(); }
+function voltarPergunta() { if(state.qIndex>0){state.qIndex--;render();} }
+function avancarPergunta() { const q=PERGUNTAS[state.qIndex]; if(!state.respostas.find(r=>r.id===q.id))return; state.qIndex++; render(); }
+
+function calcularResultado() {
+  const q=PERGUNTAS[state.qIndex];
+  if(!state.respostas.find(r=>r.id===q.id))return;
+  state.nivelScores={sobrevivencia:0,estabilidade:0,construcao:0,acumulacao:0};
+  state.perfilScores={impulsivo:0,ansioso:0,negador:0,controlador:0,equilibrado:0,social:0,escasso:0};
+  state.respostas.forEach(r=>{
+    const pergunta=PERGUNTAS.find(p=>p.id===r.id);
+    const opcao=pergunta.opcoes[r.opcaoIndex];
+    if(opcao.nivel) state.nivelScores[opcao.nivel]+=opcao.peso;
+    if(opcao.perfil) state.perfilScores[opcao.perfil]+=opcao.peso;
+  });
+  state.tela='resultado'; render();
+}
+
+function attachOpcaoListeners() {
+  const q=PERGUNTAS[state.qIndex];
+  document.querySelectorAll('.option').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=parseInt(btn.dataset.index), opcao=q.opcoes[i];
+      const existente=state.respostas.findIndex(r=>r.id===q.id);
+      if(existente!==-1){
+        const antiga=state.respostas[existente], opcaoAntiga=q.opcoes[antiga.opcaoIndex];
+        if(opcaoAntiga.nivel) state.nivelScores[opcaoAntiga.nivel]-=opcaoAntiga.peso;
+        if(opcaoAntiga.perfil) state.perfilScores[opcaoAntiga.perfil]-=opcaoAntiga.peso;
+        state.respostas.splice(existente,1);
+      }
+      state.respostas.push({id:q.id,opcaoIndex:i});
+      if(opcao.nivel) state.nivelScores[opcao.nivel]+=opcao.peso;
+      if(opcao.perfil) state.perfilScores[opcao.perfil]+=opcao.peso;
+      document.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const bn=document.getElementById('btnNext'); if(bn) bn.classList.add('active');
+    });
+  });
+}
+
+function updateProgress() {
+  const pct=Math.round((state.qIndex/PERGUNTAS.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`Pergunta ${state.qIndex+1} de ${PERGUNTAS.length}`;
+  document.getElementById('progressPct').textContent=pct+'%';
+}
+
+function compartilhar(perfil,nivel) {
+  const p=PERFIS[perfil], n=NIVEIS[nivel];
+  const texto=`Fiz o diagnóstico financeiro do @viveralemdodinheiro e descobri que sou ${p.nome} no estágio ${n.nome}. "${p.tagline}" Descubra o seu:`;
+  if(navigator.share){navigator.share({title:'Meu perfil financeiro',text:texto});}
+  else{navigator.clipboard.writeText(texto).then(()=>alert('Texto copiado!'));}
+}
+
+render();
+</script>
+</body>
+</html>
